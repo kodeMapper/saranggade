@@ -63,7 +63,8 @@
       ]
     }
   ],
-  "projects": [{
+  "projects": [
+    {
       "name": "Personal Portfolio Website",
       "tech": "Next.js 14, Framer Motion, CSS Modules",
       "date": "Dec 2024",
@@ -384,7 +385,8 @@
       "C Programming",
       "Python",
       "Data Warehousing",
-      "Software Development"
+      "Software Development",
+      "CICD"
     ],
     "frameworks": [
       "Vercel",
