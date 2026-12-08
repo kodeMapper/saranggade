@@ -151,14 +151,27 @@ function ParallaxMarquee({ children, baseVelocity = 100 }) {
   );
 }
 
+const ROW_COUNT = 5;
+// Alternating sign = alternating direction; magnitudes vary slightly for a parallax feel
+const ROW_SPEEDS = [-0.5, 0.4, -0.35, 0.45, -0.3];
+
+// Splits items into `count` contiguous groups whose sizes differ by at most one
+const splitEvenly = (items, count) => {
+  const base = Math.floor(items.length / count);
+  const extra = items.length % count;
+  let start = 0;
+  return Array.from({ length: count }, (_, i) => {
+    const size = base + (i < extra ? 1 : 0);
+    const group = items.slice(start, start + size);
+    start += size;
+    return group;
+  });
+};
+
 const Skills = ({ data }) => {
   const { languages, tools, frameworks } = data.skills;
-  const allSkills = [...languages, ...tools, ...frameworks];
-  
-  const chunkSize = Math.ceil(allSkills.length / 3);
-  const part1 = allSkills.slice(0, chunkSize);
-  const part2 = allSkills.slice(chunkSize, chunkSize * 2);
-  const part3 = allSkills.slice(chunkSize * 2);
+  const allSkills = [...new Set([...languages, ...tools, ...frameworks])];
+  const rows = splitEvenly(allSkills, ROW_COUNT);
 
   return (
     <section className={styles.skills}>
@@ -179,29 +192,15 @@ const Skills = ({ data }) => {
       <h2 className={styles.title}>SKILLS</h2>
       
       <div className={styles.fixedContainer}>
-        <ParallaxMarquee baseVelocity={-0.5}>
-            {part1.map((skill, i) => (
-                <span key={i} className={styles.wrapper}>
-                    <SkillTag skill={skill} />
-                </span>
-            ))}
-        </ParallaxMarquee>
-        
-        <ParallaxMarquee baseVelocity={0.4}>
-            {part2.map((skill, i) => (
-                <span key={i} className={styles.wrapper}>
-                    <SkillTag skill={skill} />
-                </span>
-            ))}
-        </ParallaxMarquee>
-
-        <ParallaxMarquee baseVelocity={-0.3}>
-            {part3.map((skill, i) => (
-                <span key={i} className={styles.wrapper}>
-                    <SkillTag skill={skill} />
-                </span>
-            ))}
-        </ParallaxMarquee>
+        {rows.map((row, rowIndex) => (
+            <ParallaxMarquee key={rowIndex} baseVelocity={ROW_SPEEDS[rowIndex]}>
+                {row.map((skill) => (
+                    <span key={skill} className={styles.wrapper}>
+                        <SkillTag skill={skill} />
+                    </span>
+                ))}
+            </ParallaxMarquee>
+        ))}
       </div>
     </section>
   );
