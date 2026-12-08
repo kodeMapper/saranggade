@@ -1,22 +1,22 @@
 {
-  "lastUpdated": "2026-09-25T16:30:00.911Z",
+  "lastUpdated": "2026-12-08T10:30:01.049Z",
   "profile": {
     "name": "Sarang Gade",
     "username": "kodeMapper",
     "avatarUrl": "https://d2v119jmdj3sxo.cloudfront.net/71712_575359299",
     "bio": "Electronics and Computer Science | Shri. Ramdeobaba College of Engineering and Management, Nagpur",
-    "profileViews": 118
+    "profileViews": 129
   },
   "development": {
-    "activeDays": 374,
-    "contributions": 1907,
+    "activeDays": 389,
+    "contributions": 2046,
     "totalRepos": 0,
     "githubUsername": "kodeMapper",
     "languages": []
   },
   "problemSolving": {
-    "questionsSolved": 358,
-    "activeDays": 212,
+    "questionsSolved": 368,
+    "activeDays": 223,
     "platforms": [
       {
         "name": "leetcode",
@@ -25,7 +25,7 @@
         "maxRating": 1723,
         "rank": null,
         "stars": null,
-        "questions": 243,
+        "questions": 253,
         "types": [
           "CP",
           "DSA"
