@@ -72,7 +72,7 @@ const Comments = () => {
           <h2 className="section-title">Contact Me</h2>
           <p className="tagline">
             Interested in collaborating or have a project in mind? 
-            I'd love to hear from you.
+            I&apos;d love to hear from you.
           </p>
           
           <div className="info-blocks">
@@ -121,11 +121,11 @@ const Comments = () => {
                 exit={{ opacity: 0, scale: 0.8 }}
               >
                 <h3>Message Sent! 🎉</h3>
-                <p>I'll get back to you soon.</p>
+                <p>I&apos;ll get back to you soon.</p>
               </motion.div>
             ) : (
               <div className="form-container">
-                <h3 className="form-title">Let's Build Something Amazing</h3>
+                <h3 className="form-title">Let&apos;s Build Something Amazing</h3>
                 <form className="form" onSubmit={handleSubmit}>
                   <div style={{ display: 'flex', gap: '1.25rem' }}>
                     <div className="form-group" style={{ flex: 1 }}>

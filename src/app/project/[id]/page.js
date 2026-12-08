@@ -16,34 +16,36 @@ export default function ProjectDetail({ params }) {
     // Unwrap params using React.use() for Next.js 15+ support
     const unwrappedParams = React.use(params);
     const id = parseInt(unwrappedParams.id);
-
-    if (isNaN(id) || id < 0 || id >= resumeData.projects.length) {
-        return notFound();
-    }
-
-    const project = resumeData.projects[id];
-    const { caseStudy } = project;
-
-    // If no case study data, fallback or show basics? 
-    // We added mock data for all, so it should be fine.
+    const isValidId = !isNaN(id) && id >= 0 && id < resumeData.projects.length;
+    const project = isValidId ? resumeData.projects[id] : null;
+    const caseStudy = project?.caseStudy;
 
     // Gallery State
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const gallery = caseStudy?.gallery || [project.image]; // Fallback to main image
+    const gallery = caseStudy?.gallery || (project ? [project.image] : []); // Fallback to main image
 
     const nextImage = () => {
+        if (gallery.length === 0) return;
         setCurrentImageIndex((prev) => (prev + 1) % gallery.length);
     };
 
     const prevImage = () => {
+        if (gallery.length === 0) return;
         setCurrentImageIndex((prev) => (prev - 1 + gallery.length) % gallery.length);
     };
 
     // Auto-slide
     useEffect(() => {
-        const timer = setInterval(nextImage, 4000); // 4 seconds
+        if (gallery.length <= 1) return;
+        const timer = setInterval(() => {
+            setCurrentImageIndex((prev) => (prev + 1) % gallery.length);
+        }, 4000); // 4 seconds
         return () => clearInterval(timer);
     }, [gallery.length]);
+
+    if (!project) {
+        return notFound();
+    }
 
     return (
         <div className={styles.container}>

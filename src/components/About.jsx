@@ -62,7 +62,7 @@ const About = ({ data }) => {
                         I am a <span className={styles.highlight}>Computer Science and Electronics student</span> studying at RCOEM Nagpur, Maharashtra, currently building scalable systems and AI-powered solutions.
                     </p>
                     <p>
-                        Previously, I've worked on ReactJS Landing Pages and Admin Panels at <span className={styles.highlight}>AARA Green Infosolutions. </span> 
+                        Previously, I&apos;ve worked on ReactJS Landing Pages and Admin Panels at <span className={styles.highlight}>AARA Green Infosolutions. </span> 
                         I specialize in creating end-to-end full-stack applications that solve real user problems.
                     </p>
                     <p>

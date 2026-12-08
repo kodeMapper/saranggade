@@ -35,7 +35,7 @@ const Contact = ({ data }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          Let's Connect
+          Let&apos;s Connect
         </motion.h2>
 
         <motion.p 
@@ -45,7 +45,7 @@ const Contact = ({ data }) => {
           transition={{ delay: 0.2 }}
           viewport={{ once: true }}
         >
-          I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+          I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
         </motion.p>
 
         <div className={styles.links}>

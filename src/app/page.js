@@ -21,8 +21,8 @@ export default function Home() {
   useEffect(() => {
     // Check if we've already loaded in this session
     if (sessionStorage.getItem('portfolioLoaded')) {
-      setIsLoading(false);
-      return;
+      const timer = setTimeout(() => setIsLoading(false), 0);
+      return () => clearTimeout(timer);
     }
 
     // Critical images to preload before showing the page
